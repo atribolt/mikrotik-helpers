@@ -19,6 +19,7 @@ grep "ripencc|RU|ipv4|" "$TMP_FILE" | while IFS="|" read -r reg cc type ip count
     # Переводим count хостов в CIDR префикс
     bits=$(python3 -c "import math; print(32 - int(math.log2($count)))")
     echo "/ip firewall address-list add list=ru-zone address=${ip}/${bits}" >> "$OUT_FILE"
+    echo "Добавлена подсеть: ${ip}/${bits}"
 done
 
 TOTAL=$(grep -c "add list=ru-zone" "$OUT_FILE")
